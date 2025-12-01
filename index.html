@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cafe Billing System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Cafe Billing System ☕</h1>
+      <p>Add items, quantities and get total bill automatically.</p>
+    </header>
+
+    <!-- Add Item Form -->
+    <section class="card">
+      <h2>Add Item</h2>
+      <form id="item-form">
+        <div class="field">
+          <label>Item Name</label>
+          <input type="text" id="itemName" placeholder="e.g. Cold Coffee" required />
+        </div>
+
+        <div class="field">
+          <label>Price (₹)</label>
+          <input type="number" id="itemPrice" min="0" step="1" value="100" required />
+        </div>
+
+        <div class="field">
+          <label>Quantity</label>
+          <input type="number" id="itemQty" min="1" value="1" required />
+        </div>
+
+        <button type="submit">Add to Bill</button>
+      </form>
+    </section>
+
+    <!-- Bill Table -->
+    <section class="card">
+      <h2>Current Bill</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item</th>
+              <th>Price (₹)</th>
+              <th>Qty</th>
+              <th>Total (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bill-body">
+            <!-- JS se rows aayengi -->
+          </tbody>
+        </table>
+        <p id="empty-message" class="empty">No items yet. Add something above 👆</p>
+      </div>
+    </section>
+
+    <!-- Totals -->
+    <section class="card totals">
+      <h2>Summary</h2>
+      <div class="totals-grid">
+        <div>
+          <span>Total Items:</span>
+          <strong id="total-items">0</strong>
+        </div>
+        <div>
+          <span>Total Quantity:</span>
+          <strong id="total-qty">0</strong>
+        </div>
+        <div>
+          <span>Subtotal:</span>
+          <strong id="subtotal">₹0</strong>
+        </div>
+        <div>
+          <span>Tax (10%):</span>
+          <strong id="tax">₹0</strong>
+        </div>
+        <div>
+          <span>Grand Total:</span>
+          <strong id="grand-total">₹0</strong>
+        </div>
+      </div>
+      <button id="clear-bill" class="clear-btn">Clear Bill</button>
+    </section>
+
+    <footer>
+      <p>Made by Wasim • Demo Cafe Billing</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
